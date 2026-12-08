@@ -1,0 +1,36 @@
+{
+    "name": "yaarpool/nativephp-install-referrer",
+    "version": "0.1.0",
+    "description": "Where an Android install came from: Google Play and Meta install referrers, read once",
+    "namespace": "InstallReferrer",
+    "platforms": [
+        "android"
+    ],
+    "bridge_functions": [
+        {
+            "name": "InstallReferrer.Get",
+            "android": "nativeinstallreferrer.InstallReferrerFunctions.Get",
+            "description": "Returns {status: ready|pending, play, play_click_at, play_install_at, meta, meta_app, meta_click_through, meta_at}. The first call starts the read in the background; later calls answer what was stored. Parameters: meta_app_id (optional)"
+        }
+    ],
+    "events": [],
+    "android": {
+        "min_version": 26,
+        "permissions": [],
+        "dependencies": {
+            "implementation": [
+                "com.android.installreferrer:installreferrer:2.2"
+            ]
+        }
+    },
+    "ios": {
+        "min_version": "18.0",
+        "dependencies": {
+            "swift_packages": [],
+            "pods": []
+        }
+    },
+    "hooks": {
+        "post_compile": "install-referrer:android-queries"
+    }
+}
